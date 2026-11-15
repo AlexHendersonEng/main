@@ -7,16 +7,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.optimize import root
 
-# Save the geometry render beside this script.
-OUTPUT_GEOMETRY_PATH = Path(__file__).resolve().parent / "aircraft_demo.png"
-# Save the aerodynamic study plots beside this script.
-OUTPUT_STUDY_PATH = Path(__file__).resolve().parent / "aircraft_aero_study.png"
-# Save the control-surface response plots beside this script.
-OUTPUT_CONTROL_PATH = Path(__file__).resolve().parent / "aircraft_control_surfaces.png"
-# Save the control-derivative summary plots beside this script.
-OUTPUT_CONTROL_DERIVATIVE_PATH = (
-    Path(__file__).resolve().parent / "aircraft_control_derivatives.png"
-)
+# Store generated demo artefacts in the ignored output directory.
+OUTPUT_DIRECTORY = Path(__file__).resolve().parent / "output"
+OUTPUT_GEOMETRY_PATH = OUTPUT_DIRECTORY / "aircraft_demo.png"
+OUTPUT_STUDY_PATH = OUTPUT_DIRECTORY / "aircraft_aero_study.png"
+OUTPUT_CONTROL_PATH = OUTPUT_DIRECTORY / "aircraft_control_surfaces.png"
+OUTPUT_CONTROL_DERIVATIVE_PATH = OUTPUT_DIRECTORY / "aircraft_control_derivatives.png"
 # Use a cambered aerofoil for the main wing.
 MAIN_AIRFOIL = asb.Airfoil("naca2412")
 # Use a symmetric aerofoil for both tail surfaces.
@@ -84,15 +80,12 @@ STATE_NAMES = (
 )
 # List the controls recorded in every trajectory history.
 RECORDED_CONTROLS = ("Elevator", "Aileron", "Rudder")
-# Save each trajectory plot beside this script.
+# Store each trajectory plot with the other generated demo artefacts.
 OUTPUT_TRAJECTORY_PATHS = {
-    name: Path(__file__).resolve().parent / f"aircraft_trajectory_{name}.png"
+    name: OUTPUT_DIRECTORY / f"aircraft_trajectory_{name}.png"
     for name in TRAJECTORY_CASES
 }
-# Save the combined three-dimensional trajectory plot beside this script.
-OUTPUT_TRAJECTORY_3D_PATH = (
-    Path(__file__).resolve().parent / "aircraft_trajectory_3d.png"
-)
+OUTPUT_TRAJECTORY_3D_PATH = OUTPUT_DIRECTORY / "aircraft_trajectory_3d.png"
 
 
 def build_fuselage() -> asb.Fuselage:
@@ -197,17 +190,18 @@ def build_vertical_tail() -> asb.Wing:
         xsecs=[
             # Root section, blended into the tail cone and carrying the rudder.
             asb.WingXSec(
-                xyz_le=[5.90, 0, 0.30],
-                chord=1.05,
+                xyz_le=[5.85, 0, 0.25],
+                chord=1.45,
                 airfoil=TAIL_AIRFOIL,
                 control_surfaces=[
                     asb.ControlSurface(name="Rudder", symmetric=True, hinge_point=0.80),
                 ],
             ),
-            # Tip section, swept back.
+            # Tip section, swept back. The fin is deliberately large enough to
+            # overcome the destabilising yawing moment of the long fuselage.
             asb.WingXSec(
-                xyz_le=[6.55, 0, 1.55],
-                chord=0.60,
+                xyz_le=[6.70, 0, 2.05],
+                chord=0.85,
                 airfoil=TAIL_AIRFOIL,
             ),
         ],
@@ -459,7 +453,7 @@ def build_mass_properties() -> asb.MassProperties:
     components = [
         # Fuselage structure, systems and cabin.
         asb.MassProperties(
-            mass=560.0,
+            mass=553.0,
             x_cg=2.80,
             y_cg=0.0,
             z_cg=0.05,
@@ -489,13 +483,13 @@ def build_mass_properties() -> asb.MassProperties:
         ),
         # Vertical stabiliser and rudder.
         asb.MassProperties(
-            mass=35.0,
-            x_cg=6.20,
+            mass=42.0,
+            x_cg=6.25,
             y_cg=0.0,
-            z_cg=0.90,
-            Ixx=5.0,
-            Iyy=5.0,
-            Izz=3.0,
+            z_cg=1.15,
+            Ixx=8.0,
+            Iyy=8.0,
+            Izz=4.0,
         ),
         # Engine, propeller and accessories.
         asb.MassProperties(
@@ -1204,6 +1198,7 @@ def plot_trajectories_3d(
 
 def main() -> None:
     """Run the aerodynamic study and trajectory simulations, report results and plot them."""
+    OUTPUT_DIRECTORY.mkdir(parents=True, exist_ok=True)
     # Build the complete geometry.
     aircraft = build_aircraft()
     # Use sea-level conditions for the study.

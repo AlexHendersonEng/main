@@ -1,7 +1,7 @@
-import openvsp as vsp
-import os
 import sys
 import traceback
+from pathlib import Path
+import openvsp as vsp
 
 print("OpenVSP Python API Test")
 
@@ -36,13 +36,15 @@ try:
     print("[6] Model updated successfully!")
 
     # Save model
-    output_file = os.path.abspath("openvsp_test.vsp3")
-    vsp.WriteVSPFile(output_file)
+    output_directory = Path(__file__).resolve().parent / "output"
+    output_directory.mkdir(parents=True, exist_ok=True)
+    output_file = output_directory / "openvsp_test.vsp3"
+    vsp.WriteVSPFile(str(output_file))
 
     print(f"[7] Model saved to:\n    {output_file}")
 
     # Verify output
-    if os.path.exists(output_file):
+    if output_file.exists():
         print("[8] Output file verified!")
 
     print("SUCCESS: OpenVSP Python API is working!")

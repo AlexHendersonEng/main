@@ -225,3 +225,6 @@ __marimo__/
 # OpenVSP
 OpenVSP/
 OpenVSP
+
+# Demo-generated artefacts
+/output/
