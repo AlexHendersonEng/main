@@ -5,6 +5,11 @@
   finishing.
 - When asking, list the available options with their trade-offs, and say which one you recommend and why.
 
+## Communication
+
+- Keep answers concise and avoid unnecessary detail.
+- Preserve important information, including results, relevant changes, caveats, errors and necessary next steps.
+
 ## Formatting
 
 - Put a blank line before and after every conditional block (`if`/`else`/`switch`) and every loop
