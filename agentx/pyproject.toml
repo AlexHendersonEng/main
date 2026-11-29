@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentx"
+version = "0.1.0"
+description = "Personal interactive coding agent built with Deep Agents"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "deepagents>=0.7.43",
+    "langchain-anthropic>=1.7.13",
+    "langchain-google-genai>=4.5.3",
+    "langchain-ollama>=1.2.0",
+    "langchain-openai>=1.8.5",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentx"]
