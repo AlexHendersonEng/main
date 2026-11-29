@@ -1,0 +1,10 @@
+{
+  "name": "idea-engine",
+  "version": "1.0.0",
+  "description": "Skills for collaboratively designing new software projects and planning their implementation",
+  "author": {
+    "name": "Alex Henderson"
+  },
+  "license": "MIT",
+  "keywords": ["projects", "planning", "architecture", "design", "blueprints"]
+}

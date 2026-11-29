@@ -4,7 +4,7 @@
     "name": "Alex Henderson"
   },
   "metadata": {
-    "description": "Personal coding standards and skills for Claude Code",
+    "description": "Personal development plugins and skills",
     "version": "1.0.0"
   },
   "plugins": [
@@ -13,6 +13,12 @@
       "description": "Coding standards (formatting, documentation, British English, structure, testing) plus skills to apply them",
       "version": "1.0.0",
       "source": "./agent-marketplace/plugins/coding-standards"
+    },
+    {
+      "name": "idea-engine",
+      "description": "Skills for collaboratively designing new software projects and planning their implementation",
+      "version": "1.0.0",
+      "source": "./agent-marketplace/plugins/idea-engine"
     }
   ]
 }
