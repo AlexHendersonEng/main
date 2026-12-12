@@ -20,7 +20,7 @@ package manager.
    | JavaScript, TypeScript, web | the project's formatter, e.g. `prettier --write <files>` | Prettier config |
    | Markdown | the project's formatter if any; keep lines to 120 characters | none required |
 
-3. Python imports must stay one contiguous block. If ruff's `I001` rule is enabled, set
-   `[tool.ruff.lint.isort] no-lines-before` to every section so `ruff check --fix` does not add blank lines.
+3. Follow the project's configured Ruff/isort import formatting. Do not change project configuration to force
+   contiguous imports or suppress configured import-group spacing.
 4. Run the project's existing lint, type-check and test commands where they exist, and report failures.
 5. If a formatter is not installed or not configured, say so and ask how to proceed rather than substituting another.

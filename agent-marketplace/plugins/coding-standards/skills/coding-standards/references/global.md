@@ -15,7 +15,7 @@
 - Put a blank line before and after every conditional block (`if`/`else`/`switch`) and every loop
   (`for`/`while`/`do`), unless it is the first or last statement in its scope. Keep connected branches together.
 - Put a blank line before every `return` statement, unless it is the only statement in its block.
-- Do not leave blank lines between imports at the top of a file; keep them as one contiguous block.
+- Follow the project's configured import formatting. Do not change project configuration to enforce contiguous imports.
 
 ## Documentation and comments
 

@@ -2,10 +2,8 @@ These rules extend the global instructions.
 
 ## Python formatting
 
-- Treat `import` and `from` statements as the contiguous import block.
-- Do not separate standard-library, third-party and local import groups with blank lines. Imports may still be sorted
-  by group. When ruff's isort rule (`I001`) is enabled, set `[tool.ruff.lint.isort] no-lines-before` to every section
-  so `ruff check --fix` keeps the block contiguous.
+- Treat import statements as one import section, following the project's configured Ruff/isort group spacing.
+- Do not modify project configuration to enforce contiguous imports or suppress configured import-group spacing.
 
 ## Python documentation
 
