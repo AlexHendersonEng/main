@@ -176,6 +176,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "matplotlib" },
     { name = "modelica" },
+    { name = "numpy" },
     { name = "ompython" },
     { name = "rumoca", extra = ["all"] },
 ]
@@ -190,6 +191,7 @@ dev = [
 requires-dist = [
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "modelica", specifier = ">=0.1.79" },
+    { name = "numpy", specifier = ">=2.5.5" },
     { name = "ompython", specifier = ">=4.1.0" },
     { name = "rumoca", extras = ["all"], specifier = ">=0.11.1" },
 ]
