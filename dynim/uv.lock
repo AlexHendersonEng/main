@@ -214,6 +214,7 @@ dependencies = [
     { name = "modelica" },
     { name = "numpy" },
     { name = "ompython" },
+    { name = "pathsim" },
     { name = "rumoca", extra = ["all"] },
 ]
 
@@ -230,6 +231,7 @@ requires-dist = [
     { name = "modelica", specifier = ">=0.1.79" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "ompython", specifier = ">=4.1.0" },
+    { name = "pathsim", specifier = ">=0.34.0" },
     { name = "rumoca", extras = ["all"], specifier = ">=0.11.1" },
 ]
 
@@ -1015,6 +1017,20 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ff/1d/073adceefd3968825e8523143076c24a21046414d0079b830ae5474eb7cb/parso-0.8.8.tar.gz", hash = "sha256:8cc31cc3fce25a75343bfa1bbb4037700fb9f695a6c4c3032b3cc4a53d1b996c", size = 402136, upload-time = "2026-12-08T21:38:25.844Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/3f/fc/0a927d03596f10033d4c46170e06428475e2c805dcd374c1ddb605c561cf/parso-0.8.8-py2.py3-none-any.whl", hash = "sha256:240c5454e1bd2bcde472260640c1bd2ca64ca208f9e774296275fe9ee231b98c", size = 107240, upload-time = "2026-12-08T21:38:22.913Z" },
+]
+
+[[package]]
+name = "pathsim"
+version = "0.34.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "scipy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e2/cc/3a6fd7066d60880100ac3b7c98d6ed2f468ec3aadbca7bc9e720bc0c63d8/pathsim-0.34.0.tar.gz", hash = "sha256:1ea4e54d3285126ac51d2b2f1a198ba585679fc9dbcfd25316872c52257a8b7a", size = 7501983, upload-time = "2026-12-11T20:32:41.832Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c9/4f/6a2e4f37c50fee5b5c79414d9cfab0dcec3ecbfee6cea2d6ce094d456a19/pathsim-0.34.0-py3-none-any.whl", hash = "sha256:ff18a49a2e23b6b9bed0db5eac341d0bb5e6f16e6f320aeb6fa5ab8088c7bf61", size = 333325, upload-time = "2026-12-11T20:32:39.965Z" },
 ]
 
 [[package]]

@@ -10,6 +10,7 @@ dependencies = [
     "modelica>=0.1.79",
     "numpy>=2.5.5",
     "ompython>=4.1.0",
+    "pathsim>=0.34.0",
     "rumoca[all]>=0.11.1",
 ]
 
