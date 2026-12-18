@@ -209,6 +209,7 @@ name = "dynim"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "casadi" },
     { name = "fmpy" },
     { name = "matplotlib" },
     { name = "modelica" },
@@ -226,6 +227,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "casadi", specifier = ">=3.8.2" },
     { name = "fmpy", specifier = ">=0.3.32" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "modelica", specifier = ">=0.1.79" },

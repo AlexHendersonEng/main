@@ -5,6 +5,7 @@ description = "Dynamic simulation project"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "casadi>=3.8.2",
     "fmpy>=0.3.32",
     "matplotlib>=3.11.2",
     "modelica>=0.1.79",
