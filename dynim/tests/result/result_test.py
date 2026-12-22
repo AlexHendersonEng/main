@@ -26,6 +26,16 @@ def test_result_rejects_variables_with_mismatched_lengths():
         Result(np.array([0, 1]), {"x": np.array([3])})
 
 
+def test_result_lists_available_variables():
+    """Return available variable names in their insertion order."""
+    result = Result(
+        np.array([0, 1]),
+        {"x": np.array([3, 4]), "v": np.array([5, 6])},
+    )
+
+    assert result.list_variables() == ["x", "v"]
+
+
 def test_plot_uses_supplied_axes_without_showing(monkeypatch):
     """Plot selected variables on caller-provided axes without showing."""
     result = Result(

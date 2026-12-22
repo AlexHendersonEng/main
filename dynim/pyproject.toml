@@ -15,6 +15,10 @@ dependencies = [
     "rumoca[all]>=0.11.1",
 ]
 
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [tool.pytest.ini_options]
 python_files = ["*_test.py"]
 

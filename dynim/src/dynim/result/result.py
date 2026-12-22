@@ -24,6 +24,10 @@ class Result:
         """Return one variable's values."""
         return self.variables[variable]
 
+    def list_variables(self) -> list[str]:
+        """Return the names of variables available in the result."""
+        return list(self.variables)
+
     def plot(self, *variables: str, ax: Axes | None = None) -> None:
         """Plot requested simulation variables on the supplied or current axes."""
 
